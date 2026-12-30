@@ -1,7 +1,10 @@
 Imports VbPixelGameEngine
 
 Public Structure RectF
-    Public x As Single, y As Single, width As Single, height As Single
+    Public x As Single
+    Public y As Single
+    Public width As Single
+    Public height As Single
 
     Public Sub New(x As Single, y As Single, width As Single, height As Single)
         Me.x = x

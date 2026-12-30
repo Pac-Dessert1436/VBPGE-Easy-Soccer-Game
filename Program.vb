@@ -36,7 +36,6 @@ Public NotInheritable Class Program
         With New Program
             ' Enlarge window for the 11 players of the both team
             If .Construct(screenW:=700, screenH:=450, fullScreen:=True) Then .Start()
-            .DisposeResources()
         End With
     End Sub
 
@@ -612,10 +611,11 @@ Public NotInheritable Class Program
             Else
                 ' Draw idle frames
                 Dim idleKey = (player.CharaName, animName)
+                Dim playerPos = CType(player.Position, Vi2d)
                 If IdleFrames.TryGetValue(idleKey, Nothing) Then
-                    DrawSprite(player.Position, IdleFrames(idleKey))
+                    DrawSprite(playerPos, IdleFrames(idleKey))
                 Else
-                    DrawSprite(player.Position, player.SpriteSheet(0, 0))
+                    DrawSprite(playerPos, player.SpriteSheet(0, 0))
                 End If
             End If
 
@@ -643,10 +643,11 @@ Public NotInheritable Class Program
         If nearestIdx <> -1 Then SwitchControl(team, nearestIdx)
     End Sub
 
-    Public Sub DisposeResources()
+    Protected Overrides Function OnUserDestroy() As Boolean
         bgmMainTheme?.Dispose()
         sndKick?.Dispose()
         sndGoal?.Dispose()
         sndWhistle?.Dispose()
-    End Sub
+        Return True
+    End Function
 End Class

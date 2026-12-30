@@ -2,13 +2,7 @@
 
 ![](screenshot.png)
 
-> **June 14 2026 Latest Update**: Significant AI movement improvements! Fixed buggy behavior including:
-> - Goalkeeper movement now properly constrained to goal area
-> - Defenders smarter about intercepting opponents and maintaining position
-> - Midfielders better balanced between defense and attack support
-> - Strikers now predict ball trajectory for better positioning
-> - Improved teammate avoidance to prevent clustering and jittering
-> - Smoother ball physics with proper stopping conditions
+> **December 29 2026 Latest Update**: Refactored resource management by overriding `OnUserDestroy` method, and updated package references in the project file. _The audio playback feature handled by the custom `SoundPlayer` class is now Windows-only._
 
 ## Description
 This is a simple soccer game built with `vbPixelGameEngine`. It's a 2D game where two players control soccer players to compete for the ball and score goals against each other. *__The objective is to be the first to score 3 goals, regardless of the game's duration.__*
@@ -17,7 +11,9 @@ The project uses the experimental `SpriteSheet` class for loading and managing g
 
 Except for the soccer field image downloaded from the Internet (and later adjusted using Aseprite), all in-game visuals are handcrafted with Aseprite. The background music is "Route 38" from the *Pokémon HeartGold & Pokémon SoulSilver Super Music Collection*, while sound effects are sourced from the original NES Soccer game (except the scoring sound which is actually from the Game Gear version of _Sonic the Hedgehog 2_).
 
-**Offside Rule**: The offside rule has been intentionally omitted. While a fundamental part of real soccer, implementing it requires significant complexity: tracking player positions relative to the ball and second-last defender at the moment of each pass, handling edge cases (throw-ins, corners, goal kicks), and managing the visual/audio feedback for offside calls. _For this casual 2D game, the simpler gameplay without offside provides a more accessible and fast-paced experience._
+### Note on Offside Rule
+
+The offside rule has been intentionally omitted. While a fundamental part of real soccer, implementing it requires significant complexity: tracking player positions relative to the ball and second-last defender at the moment of each pass, handling edge cases (throw-ins, corners, goal kicks), and managing the visual/audio feedback for offside calls. _For this casual 2D game, the simpler gameplay without offside provides a more accessible and fast-paced experience._
 
 ## Controls
 - Player 1 (Blue team): W, A, S, D to move; 'E' to switch players
@@ -27,27 +23,26 @@ Except for the soccer field image downloaded from the Internet (and later adjust
 ## Prerequisites
 - [vbPixelGameEngine](https://github.com/DualBrain/vbPixelGameEngine)
 - [.NET SDK](https://dotnet.microsoft.com/download): version **10.0** or later
-- Required NuGet packages:
-  - NAudio 2.3.0
-  - System.Drawing.Common 10.0.0+
+- Other required NuGet packages: **NAudio 3.4.0** (for audio playback, Windows-only)
 
 ## Installation
 1. Clone the repository and navigate to the project directory:
-```
+```bash
 git clone https://github.com/Pac-Dessert1436/VBPGE-Easy-Soccer-Game.git
 cd VBPGE-Easy-Soccer-Game
 ```
 2. Restore dependencies:
-```
+```bash
 dotnet restore
 ```
 3. Build and run:
-```
+```bash
 dotnet build
 dotnet run
 ```
 
-## Personal Notes
+## A Note From the Author
+
 I created this soccer game in honor of Mr. Zhou, an outstanding alumnus from my college's Class 192 in Biotechnology. We met just before my second semester as a freshman, and he's now in his third year of postgraduate studies, approaching job hunting.
 
 I cherish the many moments we've shared, celebrating small wins and commiserating over setbacks. He's always admired my short-term achievements and creative work (like photography and watercolors) and encouraged me to face challenges bravely when I felt discouraged.

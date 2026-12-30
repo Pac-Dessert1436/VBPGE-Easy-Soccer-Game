@@ -11,19 +11,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NAudio" Version="2.3.0" />
-    <PackageReference Include="System.Drawing.Common" Version="10.0.9" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="VbPixelGameEngine">
-      <HintPath>vbPixelGameEngine.dll</HintPath>
-    </Reference>
+    <PackageReference Include="NAudio" Version="3.4.0" />
+    <PackageReference Include="vbPixelGameEngine" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup>
     <None Update="Assets\*">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 

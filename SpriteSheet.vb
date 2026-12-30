@@ -3,9 +3,12 @@ Imports VbPixelGameEngine
 Public NotInheritable Class SpriteSheet
     Implements ICloneable
 
-    Private ReadOnly sheet As Sprite, frameW As Integer, frameH As Integer
+    Private ReadOnly sheet As Sprite
+    Private ReadOnly frameW As Integer
+    Private ReadOnly frameH As Integer
+    Private _rows As Integer
+    Private _columns As Integer
 
-    Private _rows As Integer, _columns As Integer
     Public ReadOnly Property Rows As Integer
         Get
             Return _rows
